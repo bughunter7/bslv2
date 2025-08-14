@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>BSL/PP Logger</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Toasts -->
+    <div id="toast-container"></div>
+
+    <!-- Auth -->
+    <div id="auth-screen" class="screen active">
+      <div id="signup-form" class="auth-form hidden">
+        <h2>Create profile</h2>
+        <label>Name<input type="text" id="signup-name" autocomplete="name" required /></label>
+        <label>Email<input type="email" id="signup-email" autocomplete="email" required /></label>
+        <label>PIN<input type="password" id="signup-pin" inputmode="numeric" pattern="\d*" minlength="4" maxlength="10" required /></label>
+        <label>Confirm PIN<input type="password" id="signup-pin-confirm" inputmode="numeric" pattern="\d*" minlength="4" maxlength="10" required /></label>
+        <button id="signup-button">Sign up</button>
+        <p class="auth-switch">Already have an account? <a href="#" id="go-login">Log in</a></p>
+      </div>
+      <div id="login-form" class="auth-form hidden">
+        <h2>Enter PIN</h2>
+        <label>PIN<input type="password" id="login-pin" inputmode="numeric" pattern="\d*" minlength="4" maxlength="10" required /></label>
+        <button id="login-button">Log in</button>
+        <p class="auth-switch">Need a profile? <a href="#" id="go-signup">Sign up</a></p>
+      </div>
+    </div>
+
+    <!-- App -->
+    <div id="app-screen" class="screen hidden">
+      <nav id="tabs">
+        <button data-tab="add" class="tab active">Add</button>
+        <button data-tab="history" class="tab">History</button>
+        <button data-tab="graph" class="tab">Graph</button>
+        <button data-tab="settings" class="tab">Settings</button>
+      </nav>
+
+      <div id="tab-content">
+        <!-- Add -->
+        <div id="tab-add" class="tab-pane active">
+          <h2>Add Reading</h2>
+          <form id="add-form">
+            <label>Type
+              <select id="reading-type">
+                 <option value="bsl">
+      BSL (Before Breakfast / नाश्ता आधी / नाश्ता से पहले)
+    </option>
+    <option value="pp">
+      PP (Post Prandial / जेवणानंतर / खाने के बाद)
+    </option>
+              </select>
+            </label>
+            <label>Date<input type="date" id="reading-date" required /></label>
+            <label>Time<input type="time" id="reading-time" required /></label>
+            <label>Value (mg/dL)<input type="number" id="reading-value" step="0.1" required /></label>
+            <label>Photo (optional)<input type="file" id="reading-photo" accept="image/*" capture="environment" /></label>
+            <button type="submit">Save</button>
+          </form>
+        </div>
+
+        <!-- History -->
+        <div id="tab-history" class="tab-pane">
+          <h2>History</h2>
+          <ul id="history-list"></ul>
+        </div>
+
+        <!-- Graph -->
+        <div id="tab-graph" class="tab-pane">
+          <h2>Trend Graph</h2>
+          <label>Range
+            <select id="graph-range">
+              <option value="7">Last 7 days</option>
+              <option value="30">Last 30 days</option>
+              <option value="90">Last 90 days</option>
+              <option value="all" selected>All</option>
+            </select>
+          </label>
+
+          <div class="chart-box">
+            <canvas id="chartCanvas"></canvas>
+            <div id="chart-empty" class="empty-state hidden">No data in this range.</div>
+          </div>
+        </div>
+
+        <!-- Settings -->
+        <div id="tab-settings" class="tab-pane">
+          <h2>Settings</h2>
+          <button id="export-csv">Export CSV</button>
+          <label class="import-label">Import CSV<input type="file" id="import-csv" accept="text/csv" /></label>
+          <button id="logout-button">Log out</button>
+          <button id="reset-button">Reset app</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fullscreen image preview modal -->
+    <div id="image-modal" class="img-modal hidden" aria-hidden="true">
+      <button id="image-modal-close" class="img-modal-close" aria-label="Close preview">×</button>
+      <img id="image-modal-img" alt="Preview" />
+    </div>
+
+    <!-- Loading overlay (kept for future) -->
+    <div id="ocr-loading" class="hidden" aria-hidden="true">
+      <div class="ocr-spinner"></div>
+      <div class="ocr-text">Processing photo…</div>
+    </div>
+
+    <!-- Scripts: load Chart.js BEFORE app.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
